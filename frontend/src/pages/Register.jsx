@@ -1,0 +1,7 @@
+import { useState } from 'react'; import { Link, useNavigate } from 'react-router-dom'; import { useAuth } from '../auth.jsx';
+export default function Register(){ const [name,setName]=useState(''); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [err,setErr]=useState(''); const { register }=useAuth(); const nav=useNavigate();
+  const submit=async e=>{ e.preventDefault(); setErr(''); try{ await register(name,email,password); nav('/dashboard'); }catch(er){ setErr(er.message); } };
+  return <div className="max-w-md mx-auto px-4 py-14"><div className="card p-6"><h1 className="text-2xl font-extrabold text-slate-900">Create account</h1><p className="text-sm text-slate-500 mt-1">10 free credits on signup. 1 credit per note.</p>
+  <form onSubmit={submit} className="mt-5 space-y-4"><div><label className="label">Name</label><input className="input" value={name} onChange={e=>setName(e.target.value)} placeholder="Aftab Alam"/></div><div><label className="label">Email</label><input className="input" value={email} onChange={e=>setEmail(e.target.value)}/></div><div><label className="label">Password (min 6 chars)</label><input type="password" className="input" value={password} onChange={e=>setPassword(e.target.value)}/></div>{err&&<p className="alert-error">{err}</p>}<button className="btn-primary w-full">Create account</button></form>
+  <p className="text-sm text-slate-500 mt-4">Already have an account? <Link to="/login" className="text-brand-600 font-semibold">Login</Link></p></div></div>;
+}

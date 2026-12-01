@@ -1,0 +1,12 @@
+const express = require('express'); const cors = require('cors');
+const app = express();
+const FRONTEND_URL = (process.env.FRONTEND_URL||'').replace(/\/$/,'');
+app.use(cors(FRONTEND_URL ? { origin: FRONTEND_URL } : undefined));
+app.use(express.json());
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/notes', require('./routes/notes'));
+app.use('/api/billing', require('./routes/billing'));
+app.use('/api/progress', require('./routes/progress'));
+app.get('/api/health', (req,res)=>res.json({ status:'ok', service:'ai-exam-notes-generator', aiMode: process.env.GEMINI_API_KEY ? 'gemini' : 'demo' }));
+app.get('/', (req,res)=>res.json({ message:'AI Exam Notes Generator API — React frontend calls /api/*' }));
+module.exports = app;
